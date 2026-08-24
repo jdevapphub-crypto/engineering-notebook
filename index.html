@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Engineering Notebook</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚙️</span>
+                <span class="logo-text">Engineering Notebook</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link" onclick="scrollToSection('home')">Home</a>
+                <a href="#civil" class="nav-link" onclick="scrollToSection('civil')">Civil</a>
+                <a href="#electrical" class="nav-link" onclick="scrollToSection('electrical')">Electrical</a>
+                <a href="#industrial" class="nav-link" onclick="scrollToSection('industrial')">Industrial</a>
+                <a href="#chemical" class="nav-link" onclick="scrollToSection('chemical')">Chemical</a>
+                <a href="#mechanical" class="nav-link" onclick="scrollToSection('mechanical')">Mechanical</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section home-section">
+            <div class="hero">
+                <h1>Advanced Engineering Notebook</h1>
+                <p>Complete Guide to Civil, Electrical, Industrial, Chemical & Mechanical Engineering</p>
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <span class="feature-icon">🏗️</span>
+                        <h3>Civil Engineering</h3>
+                        <p>Structures, Materials & Design</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h3>Electrical Engineering</h3>
+                        <p>Power Systems & Circuits</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🏭</span>
+                        <h3>Industrial Engineering</h3>
+                        <p>Optimization & Production</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🧪</span>
+                        <h3>Chemical Engineering</h3>
+                        <p>Reactions & Processes</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⚙️</span>
+                        <h3>Mechanical Engineering</h3>
+                        <p>Machines & Thermodynamics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Civil Engineering Section -->
+        <section id="civil" class="section engineering-section">
+            <h2>🏗️ Civil Engineering</h2>
+            <div class="content-grid">
+                <div class="topic-card">
+                    <h3>1. Beam Design & Analysis</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Beams are structural members subjected to loads perpendicular to their axis.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Bending Stress: σ = M × c / I</code>
+                        <p><strong>Where:</strong> M = Bending Moment, c = Distance from neutral axis, I = Moment of Inertia</p>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>A simply supported beam of length 6m carries a point load of 10 kN at the center. Calculate maximum bending stress.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> Maximum Bending Moment = (P × L) / 4 = (10 × 6) / 4 = 15 kN·m</p>
+                                <p><strong>Step 2:</strong> For a rectangular section 300mm × 500mm:</p>
+                                <p>I = (b × d³) / 12 = (300 × 500³) / 12 = 3.125 × 10⁹ mm⁴</p>
+                                <p><strong>Step 3:</strong> c = d/2 = 250 mm</p>
+                                <p><strong>Step 4:</strong> σ = (15 × 10⁶ × 250) / (3.125 × 10⁹) = 1.2 MPa ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>2. Column Design (Euler's Formula)</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Columns are compression members, failure due to buckling.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Critical Load: Pcr = (π² × E × I) / (L_e)²</code>
+                        <p><strong>Where:</strong> E = Young's Modulus, I = Moment of Inertia, L_e = Effective Length</p>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Find critical load for a steel column (E = 200 GPa) with I = 8.5 × 10⁻⁵ m⁴ and effective length 4m.</p>
+                            <div class="calculation">
+                                <p><strong>Solution:</strong></p>
+                                <p>Pcr = (π² × 200 × 10⁹ × 8.5 × 10⁻⁵) / (4)²</p>
+                                <p>Pcr = (9.87 × 200 × 10⁹ × 8.5 × 10⁻⁵) / 16</p>
+                                <p>Pcr = <strong>1,048 kN</strong> ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>3. Concrete Mix Design</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Proportioning concrete ingredients for desired strength.</p>
+                        <p><strong>Target Mean Strength:</strong> f_ck + 1.65 × σ</p>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Design M25 concrete mix (f_ck = 25 MPa, σ = 4 MPa) with W/C ratio = 0.55</p>
+                            <div class="calculation">
+                                <p><strong>Target Strength:</strong> 25 + 1.65 × 4 = 31.6 MPa</p>
+                                <p><strong>Water:</strong> 187.5 kg/m³</p>
+                                <p><strong>Cement:</strong> 187.5 / 0.55 = 340.9 ≈ <strong>341 kg/m³</strong></p>
+                                <p><strong>Fine Aggregate:</strong> ~680 kg/m³</p>
+                                <p><strong>Coarse Aggregate:</strong> ~1020 kg/m³</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>4. Foundation Bearing Capacity</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Maximum pressure foundation can safely support.</p>
+                        <p><strong>Terzaghi's Formula:</strong></p>
+                        <code>qu = 1.3 × c × Nc + γ × D_f × Nq + 0.4 × γ × B × Nγ</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Strip foundation: Cohesion = 25 kPa, γ = 18 kN/m³, Df = 1m, B = 2m</p>
+                            <div class="calculation">
+                                <p><strong>For φ = 30°:</strong> Nc = 30.14, Nq = 18.40, Nγ = 22.40</p>
+                                <p>qu = 1.3 × 25 × 30.14 + 18 × 1 × 18.40 + 0.4 × 18 × 2 × 22.40</p>
+                                <p>qu = 981.05 + 331.2 + 322.56 = <strong>1634.81 kPa</strong> ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>5. Road Design (Pavement Thickness)</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Determining pavement layers for traffic loads.</p>
+                        <p><strong>Flexible Pavement CBR Method:</strong></p>
+                        <code>T = (W × C) / (8.2 × CBR)</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Design pavement for traffic 30 MSPD (Million Standard Axles), CBR = 6%</p>
+                            <div class="calculation">
+                                <p><strong>Solution:</strong></p>
+                                <p>T = (30 × 2) / (8.2 × 6) = 60 / 49.2 = <strong>1.22 m ≈ 1.25m</strong></p>
+                                <p><strong>Recommended Layers:</strong></p>
+                                <p>• Bituminous Layer: 75mm</p>
+                                <p>• Base Layer: 300mm</p>
+                                <p>• Sub-base Layer: 875mm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Electrical Engineering Section -->
+        <section id="electrical" class="section engineering-section">
+            <h2>⚡ Electrical Engineering</h2>
+            <div class="content-grid">
+                <div class="topic-card">
+                    <h3>1. Circuit Analysis (Ohm's Law)</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Relationship between voltage, current, and resistance.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>V = I × R | Power: P = V × I = I² × R = V² / R</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>A resistor of 10Ω is connected to a 50V DC source. Calculate current and power dissipated.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> I = V / R = 50 / 10 = <strong>5 A</strong></p>
+                                <p><strong>Step 2:</strong> P = V × I = 50 × 5 = <strong>250 W</strong></p>
+                                <p><strong>Alternative:</strong> P = I² × R = 5² × 10 = 25 × 10 = <strong>250 W</strong> ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>2. Three-Phase Power Systems</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Balanced three-phase AC power system analysis.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Real Power: P = √3 × VL × IL × PF</code>
+                        <code>Reactive Power: Q = √3 × VL × IL × sin(φ)</code>
+                        <code>Apparent Power: S = √3 × VL × IL</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Three-phase induction motor: VL = 400V, IL = 30A, PF = 0.9</p>
+                            <div class="calculation">
+                                <p><strong>Real Power:</strong> P = √3 × 400 × 30 × 0.9 = 1.732 × 400 × 30 × 0.9 = <strong>18,745 W ≈ 18.7 kW</strong></p>
+                                <p><strong>Reactive Power:</strong> Q = √3 × 400 × 30 × sin(25.84°) = <strong>7,289 kVAR ≈ 7.3 kVAR</strong></p>
+                                <p><strong>Apparent Power:</strong> S = √3 × 400 × 30 = <strong>20,785 kVA ≈ 20.8 kVA</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>3. Transformer Analysis</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Step-up/step-down voltage transformation.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Turns Ratio: Vs/Vp = Ns/Np</code>
+                        <code>Current Ratio: Is/Ip = Np/Ns</code>
+                        <code>Efficiency: η = (P_out / P_in) × 100%</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Transformer: Primary 480V, Secondary 120V, Primary current 10A. Find secondary current and efficiency (losses = 200W, output = 1180W).</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> Turns Ratio = 480 / 120 = 4:1</p>
+                                <p><strong>Step 2:</strong> Is = Ip × Np / Ns = 10 × 4 = <strong>40 A</strong></p>
+                                <p><strong>Step 3:</strong> Input Power = 480 × 10 = 4800 W</p>
+                                <p><strong>Step 4:</strong> Efficiency = 1180 / (1180 + 200) × 100% = <strong>85.5%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>4. Cable Selection & Sizing</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Selecting appropriate cable size for current carrying capacity.</p>
+                        <p><strong>Current Density Method:</strong></p>
+                        <code>A = I / J (where J = current density in A/mm²)</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Select cable for 100A three-phase load at 0.8 PF over 50m. Allowable voltage drop = 3%</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> For three-phase: Voltage drop formula</p>
+                                <p>VD = (√3 × I × L × R) / 1000</p>
+                                <p><strong>Step 2:</strong> Allowable VD = 3% of 400V = 12V</p>
+                                <p><strong>Step 3:</strong> Resistance per km needed = (12 × 1000) / (1.732 × 100 × 50) = 1.386 Ω/km</p>
+                                <p><strong>Step 4:</strong> From tables, select <strong>70mm² XLPE cable</strong> (R = 0.268 Ω/km) ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>5. Motor Selection & Speed Control</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Selecting motors based on load requirements.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Synchronous Speed: Ns = (120 × f) / P</code>
+                        <code>Slip: S = (Ns - N) / Ns</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>50Hz, 4-pole induction motor running at 1440 RPM. Calculate slip and frequency.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> Ns = (120 × 50) / 4 = <strong>1500 RPM</strong></p>
+                                <p><strong>Step 2:</strong> Slip = (1500 - 1440) / 1500 = 60 / 1500 = <strong>0.04 or 4%</strong></p>
+                                <p><strong>Step 3:</strong> Rotor Frequency = S × f = 0.04 × 50 = <strong>2 Hz</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industrial Engineering Section -->
+        <section id="industrial" class="section engineering-section">
+            <h2>🏭 Industrial Engineering</h2>
+            <div class="content-grid">
+                <div class="topic-card">
+                    <h3>1. Work Study & Time Motion</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Analysis of work methods to improve efficiency.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Standard Time = (Observed Time × Rating Factor) × Allowance Factor</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Observed time: 5 min, Rating: 1.1 (fast worker), Allowance: 15%</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> Observed Time = 5 minutes</p>
+                                <p><strong>Step 2:</strong> Normal Time = 5 × 1.1 = 5.5 minutes</p>
+                                <p><strong>Step 3:</strong> Allowance Time = 5.5 × 0.15 = 0.825 minutes</p>
+                                <p><strong>Step 4:</strong> Standard Time = 5.5 + 0.825 = <strong>6.325 minutes</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>2. Production Scheduling (EOQ)</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Optimal order quantity minimizing holding and ordering costs.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>EOQ = √(2 × D × S / H)</code>
+                        <p><strong>Where:</strong> D = Annual Demand, S = Order Cost, H = Holding Cost</p>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Annual demand = 10,000 units, Order cost = $100, Holding cost = $2 per unit per year</p>
+                            <div class="calculation">
+                                <p><strong>Solution:</strong></p>
+                                <p>EOQ = √(2 × 10,000 × 100 / 2)</p>
+                                <p>EOQ = √(1,000,000) = <strong>1000 units</strong></p>
+                                <p><strong>Total Cost at EOQ:</strong> = √(2 × 10,000 × 100 × 2) = <strong>$2000/year</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>3. Quality Control (Six Sigma)</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Statistical process control for quality improvement.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Six Sigma Level: Z = (X - μ) / σ</code>
+                        <code>Process Capability: Cpk = min[(USL - μ)/(3σ), (μ - LSL)/(3σ)]</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Process: μ = 100, σ = 2, USL = 108, LSL = 92</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> Cpk = min[(108-100)/(3×2), (100-92)/(3×2)]</p>
+                                <p><strong>Step 2:</strong> Cpk = min[8/6, 8/6] = min[1.33, 1.33] = <strong>1.33</strong></p>
+                                <p><strong>Analysis:</strong> Process is capable (Cpk > 1.33 = Six Sigma) ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>4. Facility Layout Optimization</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Designing efficient plant layout minimizing material handling.</p>
+                        <p><strong>Metrics:</strong></p>
+                        <code>Total Distance = Σ(Flow × Distance)</code>
+                        <code>Material Handling Cost = Total Distance × Cost per Unit Distance</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Calculate handling cost for 3 departments with flows and distances</p>
+                            <div class="calculation">
+                                <p><strong>Flow Matrix:</strong></p>
+                                <p>A→B: 500 units × 50m = 25,000 m</p>
+                                <p>B→C: 300 units × 60m = 18,000 m</p>
+                                <p>A→C: 200 units × 100m = 20,000 m</p>
+                                <p><strong>Total Distance:</strong> 63,000 m</p>
+                                <p><strong>Cost @ $0.5/m:</strong> 63,000 × 0.5 = <strong>$31,500</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>5. Break-Even Analysis</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Finding production volume where revenue equals total cost.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Break-Even Point = Fixed Cost / (Price - Variable Cost)</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Fixed Cost = $50,000, Selling Price = $100, Variable Cost = $60</p>
+                            <div class="calculation">
+                                <p><strong>Solution:</strong></p>
+                                <p>BEP = 50,000 / (100 - 60) = 50,000 / 40 = <strong>1,250 units</strong></p>
+                                <p><strong>Break-Even Revenue:</strong> 1,250 × $100 = <strong>$125,000</strong></p>
+                                <p><strong>Profit at 2,000 units:</strong> (2,000 × 100) - [50,000 + (2,000 × 60)] = <strong>$30,000</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chemical Engineering Section -->
+        <section id="chemical" class="section engineering-section">
+            <h2>🧪 Chemical Engineering</h2>
+            <div class="content-grid">
+                <div class="topic-card">
+                    <h3>1. Material Balance</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Conservation of mass in chemical processes.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Input = Output + Accumulation</code>
+                        <code>Mass Balance: In = Out (steady state)</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>A process mixes 100 kg/h of 10% salt solution with 50 kg/h of 20% salt solution. Find outlet composition.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> Total input = 100 + 50 = 150 kg/h</p>
+                                <p><strong>Step 2:</strong> Salt from stream 1 = 100 × 0.10 = 10 kg/h</p>
+                                <p><strong>Step 3:</strong> Salt from stream 2 = 50 × 0.20 = 10 kg/h</p>
+                                <p><strong>Step 4:</strong> Total salt = 10 + 10 = 20 kg/h</p>
+                                <p><strong>Step 5:</strong> Outlet concentration = 20 / 150 = <strong>13.33%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>2. Energy Balance</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Conservation of energy in thermodynamic processes.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Q - W = ΔH (First Law)</code>
+                        <code>H = m × Cp × ΔT</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Heat 500 kg water from 20°C to 80°C. Calculate heat required (Cp = 4.18 kJ/kg·K)</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> ΔT = 80 - 20 = 60 K</p>
+                                <p><strong>Step 2:</strong> Q = m × Cp × ΔT</p>
+                                <p><strong>Step 3:</strong> Q = 500 × 4.18 × 60 = <strong>125,400 kJ</strong></p>
+                                <p><strong>In kWh:</strong> 125,400 / 3,600 = <strong>34.8 kWh</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>3. Reaction Kinetics</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Rate of chemical reactions and reaction orders.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>1st Order: ln[A] = ln[A]₀ - kt</code>
+                        <code>2nd Order: 1/[A] = 1/[A]₀ + kt</code>
+                        <code>Half-life (1st): t₁/₂ = 0.693 / k</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>First-order decomposition: k = 0.1 h⁻¹, Initial concentration = 2 mol/L. Find concentration after 5 hours.</p>
+                            <div class="calculation">
+                                <p><strong>Solution:</strong></p>
+                                <p>ln[A] = ln(2) - 0.1 × 5</p>
+                                <p>ln[A] = 0.693 - 0.5 = 0.193</p>
+                                <p>[A] = e^0.193 = <strong>1.21 mol/L</strong></p>
+                                <p><strong>Half-life:</strong> t₁/₂ = 0.693 / 0.1 = <strong>6.93 hours</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>4. Distillation Design</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Separating liquid mixtures by selective vaporization.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Relative Volatility: α = K₁ / K₂</code>
+                        <code>Underwood Equation for minimum stages</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Separate benzene (K=2.5) and toluene (K=1.2) mixture. Calculate relative volatility.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> α_benzene/toluene = 2.5 / 1.2 = <strong>2.08</strong></p>
+                                <p><strong>Step 2:</strong> High relative volatility (>2) indicates easier separation</p>
+                                <p><strong>Step 3:</strong> For ideal case, minimum stages using Fenske equation</p>
+                                <p>N_min = log[(x_D/(1-x_D)) × (1-x_B)/x_B] / log(α)</p>
+                                <p><strong>Result:</strong> Moderate number of stages required ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>5. Gas Absorption & Stripping</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Mass transfer of gases into liquids.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Henry's Law: P_i = H_i × x_i</code>
+                        <code>Overall Mass Transfer: N_A = K_G × a × (ΔP)</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Absorb CO₂ using NaOH solution. Henry's constant = 3.4 × 10⁴ atm. Partial pressure of CO₂ = 0.5 atm</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> From Henry's Law: x_CO₂ = P_CO₂ / H = 0.5 / (3.4 × 10⁴)</p>
+                                <p><strong>Step 2:</strong> x_CO₂ = 1.47 × 10⁻⁵ (mole fraction in liquid at equilibrium)</p>
+                                <p><strong>Step 3:</strong> High H value indicates CO₂ is poorly soluble</p>
+                                <p><strong>Step 4:</strong> Chemical absorption (NaOH) recommended over physical ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mechanical Engineering Section -->
+        <section id="mechanical" class="section engineering-section">
+            <h2>⚙️ Mechanical Engineering</h2>
+            <div class="content-grid">
+                <div class="topic-card">
+                    <h3>1. Stress & Strain Analysis</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Material deformation under applied loads.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Stress: σ = F / A</code>
+                        <code>Strain: ε = ΔL / L₀</code>
+                        <code>Young's Modulus: E = σ / ε</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Steel rod (D=20mm, L=1m) subjected to 50 kN tensile force. E = 200 GPa. Calculate stress, strain, and elongation.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> Area = π × (10)² = 314.16 mm²</p>
+                                <p><strong>Step 2:</strong> Stress = 50 × 10³ / 314.16 = <strong>159.15 MPa</strong></p>
+                                <p><strong>Step 3:</strong> Strain = 159.15 / 200,000 = <strong>7.96 × 10⁻⁴</strong></p>
+                                <p><strong>Step 4:</strong> Elongation = 7.96 × 10⁻⁴ × 1000 = <strong>0.796 mm</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>2. Torsion & Shaft Design</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Twisting of shafts under torque loads.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Shear Stress: τ = T × r / J</code>
+                        <code>Angle of Twist: θ = T × L / (G × J)</code>
+                        <p><strong>Where:</strong> T = Torque, J = Polar Moment of Inertia, G = Shear Modulus</p>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Steel shaft: d=40mm, L=2m, T=500 N·m, G=80 GPa. Find shear stress and angle of twist.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> J = π × d⁴ / 32 = π × (40)⁴ / 32 = 251,327 mm⁴</p>
+                                <p><strong>Step 2:</strong> τ = (500 × 10³ × 20) / 251,327 = <strong>39.79 MPa</strong></p>
+                                <p><strong>Step 3:</strong> θ = (500 × 2000) / (80 × 10³ × 251,327) = <strong>0.0498 rad = 2.85°</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>3. Fatigue Analysis</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Material failure under cyclic loading.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Goodman Equation: 1/N_f = (σ_a/S_e) + (σ_m/S_ut)</code>
+                        <code>Endurance Limit: S_e = 0.5 × S_ut (approximate for steel)</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Material: S_ut = 500 MPa, σ_a = 100 MPa (amplitude), σ_m = 50 MPa (mean). Find life factor.</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> S_e = 0.5 × 500 = 250 MPa</p>
+                                <p><strong>Step 2:</strong> 1/N_f = (100/250) + (50/500)</p>
+                                <p><strong>Step 3:</strong> 1/N_f = 0.4 + 0.1 = 0.5</p>
+                                <p><strong>Step 4:</strong> N_f = <strong>2.0</strong> (Safe for 2 million cycles)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>4. Thermodynamic Cycles (Otto)</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Internal combustion engine cycle analysis.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Efficiency: η = 1 - (1/r)^(γ-1)</code>
+                        <code>where r = Compression Ratio, γ = Heat Capacity Ratio</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Otto cycle engine: Compression ratio = 8, γ = 1.4 (air). Calculate thermal efficiency.</p>
+                            <div class="calculation">
+                                <p><strong>Solution:</strong></p>
+                                <p>η = 1 - (1/8)^(1.4-1)</p>
+                                <p>η = 1 - (1/8)^0.4</p>
+                                <p>η = 1 - 0.5946 = <strong>0.4054 or 40.54%</strong></p>
+                                <p><strong>Interpretation:</strong> Engine converts 40.54% of heat to useful work ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3>5. Fluid Mechanics (Pipe Flow)</h3>
+                    <div class="topic-content">
+                        <p><strong>Concept:</strong> Pressure drop in fluid flow through pipes.</p>
+                        <p><strong>Formula:</strong></p>
+                        <code>Darcy-Weisbach: ΔP = f × (L/D) × (ρ × V²/2)</code>
+                        <code>Reynolds Number: Re = (ρ × V × D) / μ</code>
+                        
+                        <div class="example-box">
+                            <h4>Practical Example:</h4>
+                            <p>Water flow in 50mm pipe, length 100m, velocity 2 m/s. Calculate pressure drop (f=0.02, ρ=1000 kg/m³).</p>
+                            <div class="calculation">
+                                <p><strong>Step 1:</strong> ΔP = 0.02 × (100/0.05) × (1000 × 2²/2)</p>
+                                <p><strong>Step 2:</strong> ΔP = 0.02 × 2000 × 2000</p>
+                                <p><strong>Step 3:</strong> ΔP = <strong>80,000 Pa = 80 kPa ≈ 0.8 bar</strong></p>
+                                <p><strong>Pump Power:</strong> (80,000 × Q) / 1000 = 80 × Q kW (for Q in m³/s)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="footer">
+            <p>&copy; 2024 Advanced Engineering Notebook. All rights reserved.</p>
+            <p>Created for engineers by engineers | Dark Mode Enabled</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
